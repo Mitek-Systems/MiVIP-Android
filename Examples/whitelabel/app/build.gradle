@@ -8,7 +8,7 @@ android {
 
     namespace "com.hooyu.whitelabel"
     defaultConfig {
-        applicationId "com.hooyu.android.us" // whitelabel
+        applicationId "com.hooyu.android.whitelabel"
         minSdk 26
         targetSdk 35
         versionCode 17
@@ -57,7 +57,7 @@ dependencies {
     implementation fileTree(dir: 'libs', include: ['*.jar', '*.aar'])
 
     // MiSnap
-    def misnapVersion = '5.9.1'
+    def misnapVersion = '5.10.1'
     implementation "com.miteksystems.misnap:document:$misnapVersion"
     implementation "com.miteksystems.misnap:face:$misnapVersion"
     implementation "com.miteksystems.misnap:barcode:$misnapVersion"
