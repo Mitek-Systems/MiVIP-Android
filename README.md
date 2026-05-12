@@ -1,4 +1,4 @@
-# MiVIP SDK v3.8.2 for Android
+# MiVIP SDK v3.9.0 for Android
 
 
 MiVIP’s Native SDK is a fully orchestrated user interface and user journey delivered as an SDK for seamless integration into any native application. The functionality is replicated from the existing Web journey where the same orchestration and white-label customisations are applied, as configured in one centralised location via the web portal. The SDK is packaged together with Mitek’s capture technology, MiSnap. Mitek’s customers can benefit from both Mitek’s market leading capture experience combined with a completely pre-built dynamic user journey, all delivered in a single packaged SDK with low code integration for minimum integration effort and accelerated time to live.
@@ -12,7 +12,7 @@ MiVIP’s Native SDK is a fully orchestrated user interface and user journey del
 
 | Technology | version |
 | :--- | :---: |
-| MiSnap | 5.10.1 |
+| MiSnap | 5.11.0 |
 | Android Gradle Plugin | 8.5.1 |
 | Gradle | 8.7 |
 | Kotlin | 1.9.24 |
@@ -50,6 +50,7 @@ btn_scan_qr.setOnClickListener {
         putExtra(MiVIPActivity.REUSABLE_ENABLED, false) // default is False
         putExtra(MiVIPActivity.DOCUMENT_CALLBACK_URL, docCallbackUrl) // if want to receive server callback at document processing
         putExtra(MiVIPActivity.ENABLE_SCREENSHOTS, true) // default is false
+        putExtra(MiVIPActivity.ENABLE_MIDNI, true) // to enable VDS MiDNI scan in QR flow - default is false
     }
     mivipActivityResult.launch(intent)
 }
@@ -68,6 +69,7 @@ btn_request.setOnClickListener {
         putExtra(MiVIPActivity.SOUNDS_DISABLED, false) // this is the default value (sounds on)
         putExtra(MiVIPActivity.REUSABLE_ENABLED, false) // this is the default value (wallet off)
         putExtra(MiVIPActivity.ENABLE_SCREENSHOTS, true) // default is false
+        putExtra(MiVIPActivity.ENABLE_MIDNI, true) // to enable VDS MiDNI scan in QR flow - default is false
     }
     mivipActivityResult.launch(intent)
 }

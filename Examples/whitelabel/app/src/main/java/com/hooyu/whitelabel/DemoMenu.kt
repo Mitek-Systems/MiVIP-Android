@@ -71,7 +71,7 @@ class DemoMenu : Fragment(R.layout.fragment_menu) {
                 //guideViewDrawableId = android.R.drawable.ic_menu_view,
                 reviewCondition = FaceAnalysisFragment.ReviewCondition.NEVER
             )
-        val helpFragmentFacetWorkflowSettings =
+        val helpFragmentFaceWorkflowSettings =
             HelpFragment.buildWorkflowSettings(showSkipCheckBox = false)
         val reviewFragmenFaceWorkflowSettings = ReviewFragment.buildWorkflowSettings()
 
@@ -103,9 +103,10 @@ class DemoMenu : Fragment(R.layout.fragment_menu) {
                 putExtra(MiVIPActivity.ENABLE_SCREENSHOTS, true) // default is false
                 putExtra(MiVIPActivity.LOG_DISABLED, false) // set if to report failures to server - default is false (print server logs)
 //                putExtra(MiVIPActivity.DOCUMENT_CALLBACK_URL, docCallbackUrl) // if want to receive server callback at document processing
+                putExtra(MiVIPActivity.ENABLE_MIDNI, true) // to enable VDS MiDNI scan in QR flow - default is false
 
                 // MiSnap passthrough configurations:
-                putExtra(MiVIPActivity.MISNAP_helpFragmentFaceWorkflowSettings, helpFragmentFacetWorkflowSettings)
+                putExtra(MiVIPActivity.MISNAP_helpFragmentFaceWorkflowSettings, helpFragmentFaceWorkflowSettings)
                 putExtra(MiVIPActivity.MISNAP_reviewFragmentFaceWorkflowSettings, reviewFragmenFaceWorkflowSettings)
                 putExtra(MiVIPActivity.MISNAP_faceAnaLysisFragmentWorkflowSettings, faceAnalysisFragmentWorkflowSettings)
                 putExtra(MiVIPActivity.MISNAP_helpFragmentDocumentWorkflowSettings, helpFragmentDocumentWorkflowSettings)
@@ -114,6 +115,10 @@ class DemoMenu : Fragment(R.layout.fragment_menu) {
                 putExtra(MiVIPActivity.MISNAP_nfcReaderFragmentWorkflowSettings, nfcReaderFragmentWorkflowSettings)
                 putExtra(MiVIPActivity.MISNAP_voicePhraseSelectionFragmentWorkflowSettings, voicePhraseSelectionFragmentWorkflowSettings)
                 putExtra(MiVIPActivity.MISNAP_voiceProcessorFragmentWorkflowSettings, voiceProcessorFragmentWorkflowSettings)
+                // barcode related
+//                putExtra(MiVIPActivity.MISNAP_helpFragmentBarcodeWorkflowSettings, helpFragmentBarcodeWorkflowSettings)
+//                putExtra(MiVIPActivity.MISNAP_reviewFragmentBarcodeWorkflowSettings, reviewFragmenBarcodeWorkflowSettings)
+//                putExtra(MiVIPActivity.MISNAP_barcodeAnalysisFragmentWorkflowSettings, barcodeAnalysisFragmentWorkflowSettings)
 
             }
             mivipActivityResult.launch(intent)
@@ -124,15 +129,16 @@ class DemoMenu : Fragment(R.layout.fragment_menu) {
             val intent = Intent(requireActivity(), MiVIPActivity::class.java).apply {
                 putExtra(MiVIPActivity.SDK_FLAG, true) // mark we are in SDK mode
                 putExtra(MiVIPActivity.ACTION_FLAG, MiVIPActivity.ACTION_REQUEST) // open request
-                val mivipRequestId = "22f550cf-c03f-4b62-aa59-e22df7b77233"
+                val mivipRequestId = "d98cb222-4e0c-47ac-9a31-f2428399b741"
                 putExtra(MiVIPActivity.MIVIP_REQUEST_ID, mivipRequestId) // ID request
 //                putExtra(MiVIPActivity.DOCUMENT_CALLBACK_URL, docCallbackUrl) // if want to receive server callback at document processing
                 putExtra(MiVIPActivity.SOUNDS_DISABLED, false) // this is the default value (sounds on)
                 putExtra(MiVIPActivity.REUSABLE_ENABLED, false) // this is the default value (wallet off)
                 putExtra(MiVIPActivity.ENABLE_SCREENSHOTS, true) // default is false
+                putExtra(MiVIPActivity.ENABLE_MIDNI, true) // to enable VDS MiDNI scan in QR flow - default is false
 
                 // MiSnap passthrough configurations:
-                putExtra(MiVIPActivity.MISNAP_helpFragmentFaceWorkflowSettings, helpFragmentFacetWorkflowSettings)
+                putExtra(MiVIPActivity.MISNAP_helpFragmentFaceWorkflowSettings, helpFragmentFaceWorkflowSettings)
                 putExtra(MiVIPActivity.MISNAP_reviewFragmentFaceWorkflowSettings, reviewFragmenFaceWorkflowSettings)
                 putExtra(MiVIPActivity.MISNAP_faceAnaLysisFragmentWorkflowSettings, faceAnalysisFragmentWorkflowSettings)
                 putExtra(MiVIPActivity.MISNAP_helpFragmentDocumentWorkflowSettings, helpFragmentDocumentWorkflowSettings)
@@ -141,6 +147,10 @@ class DemoMenu : Fragment(R.layout.fragment_menu) {
                 putExtra(MiVIPActivity.MISNAP_nfcReaderFragmentWorkflowSettings, nfcReaderFragmentWorkflowSettings)
                 putExtra(MiVIPActivity.MISNAP_voicePhraseSelectionFragmentWorkflowSettings, voicePhraseSelectionFragmentWorkflowSettings)
                 putExtra(MiVIPActivity.MISNAP_voiceProcessorFragmentWorkflowSettings, voiceProcessorFragmentWorkflowSettings)
+                // barcode related
+//                putExtra(MiVIPActivity.MISNAP_helpFragmentBarcodeWorkflowSettings, helpFragmentBarcodeWorkflowSettings)
+//                putExtra(MiVIPActivity.MISNAP_reviewFragmentBarcodeWorkflowSettings, reviewFragmenBarcodeWorkflowSettings)
+//                putExtra(MiVIPActivity.MISNAP_barcodeAnalysisFragmentWorkflowSettings, barcodeAnalysisFragmentWorkflowSettings)
             }
             mivipActivityResult.launch(intent)
         }
@@ -161,9 +171,10 @@ class DemoMenu : Fragment(R.layout.fragment_menu) {
                             putExtra(MiVIPActivity.SOUNDS_DISABLED, false) // this is the default value (sounds on)
                             putExtra(MiVIPActivity.REUSABLE_ENABLED, false) // this is the default value (wallet off)
                             putExtra(MiVIPActivity.ENABLE_SCREENSHOTS, true) // default is false
+                            putExtra(MiVIPActivity.ENABLE_MIDNI, true) // to enable VDS MiDNI scan in QR flow - default is false
 
                             // MiSnap passthrough configurations:
-                            putExtra(MiVIPActivity.MISNAP_helpFragmentFaceWorkflowSettings, helpFragmentFacetWorkflowSettings)
+                            putExtra(MiVIPActivity.MISNAP_helpFragmentFaceWorkflowSettings, helpFragmentFaceWorkflowSettings)
                             putExtra(MiVIPActivity.MISNAP_reviewFragmentFaceWorkflowSettings, reviewFragmenFaceWorkflowSettings)
                             putExtra(MiVIPActivity.MISNAP_faceAnaLysisFragmentWorkflowSettings, faceAnalysisFragmentWorkflowSettings)
                             putExtra(MiVIPActivity.MISNAP_helpFragmentDocumentWorkflowSettings, helpFragmentDocumentWorkflowSettings)
@@ -172,6 +183,10 @@ class DemoMenu : Fragment(R.layout.fragment_menu) {
                             putExtra(MiVIPActivity.MISNAP_nfcReaderFragmentWorkflowSettings, nfcReaderFragmentWorkflowSettings)
                             putExtra(MiVIPActivity.MISNAP_voicePhraseSelectionFragmentWorkflowSettings, voicePhraseSelectionFragmentWorkflowSettings)
                             putExtra(MiVIPActivity.MISNAP_voiceProcessorFragmentWorkflowSettings, voiceProcessorFragmentWorkflowSettings)
+                            // barcode related
+//                            putExtra(MiVIPActivity.MISNAP_helpFragmentBarcodeWorkflowSettings, helpFragmentBarcodeWorkflowSettings)
+//                            putExtra(MiVIPActivity.MISNAP_reviewFragmentBarcodeWorkflowSettings, reviewFragmenBarcodeWorkflowSettings)
+//                            putExtra(MiVIPActivity.MISNAP_barcodeAnalysisFragmentWorkflowSettings, barcodeAnalysisFragmentWorkflowSettings)
                         }
                         mivipActivityResult.launch(intent)
                     }

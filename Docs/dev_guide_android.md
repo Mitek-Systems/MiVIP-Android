@@ -13,6 +13,7 @@ Supported identity sources:
 * Open banking
 * Voice
 * mDL (org.iso.18013.5.1.mDL) from Samsung Wallet
+* Spain MiDNI QR capture and validation
 
 SDK also includes wallet/account/history functionality.
 
@@ -161,6 +162,7 @@ Add also following features in AndroidManifest.xml:
                 putExtra(MiVIPActivity.REUSABLE_ENABLED, false) // default is False
                 putExtra(MiVIPActivity.ENABLE_SCREENSHOTS, true) // default is false
                 putExtra(MiVIPActivity.DOCUMENT_CALLBACK_URL, docCallbackUrl) // if want to receive server callback at document processing
+                putExtra(MiVIPActivity.ENABLE_MIDNI, true) // to enable VDS MiDNI scan in QR flow - default is false
             }
             mivipActivityResult.launch(intent)
         }
@@ -179,6 +181,7 @@ Add also following features in AndroidManifest.xml:
                 putExtra(MiVIPActivity.SOUNDS_DISABLED, false) // this is the default value (sounds on)
                 putExtra(MiVIPActivity.REUSABLE_ENABLED, false) // this is the default value (wallet off)
                 putExtra(MiVIPActivity.ENABLE_SCREENSHOTS, true) // default is false
+                putExtra(MiVIPActivity.ENABLE_MIDNI, true) // to enable VDS MiDNI scan in QR flow - default is false
             }
             mivipActivityResult.launch(intent)
         }
@@ -202,6 +205,7 @@ Add also following features in AndroidManifest.xml:
                             putExtra(MiVIPActivity.SOUNDS_DISABLED, false) // this is the default value (sounds on)
                             putExtra(MiVIPActivity.REUSABLE_ENABLED, false) // this is the default value (wallet off)
                             putExtra(MiVIPActivity.ENABLE_SCREENSHOTS, true) // default is false
+                            putExtra(MiVIPActivity.ENABLE_MIDNI, true) // to enable VDS MiDNI scan in QR flow - default is false
 
                             // MiSnap passthrough configurations:
                             putExtra(MiVIPActivity.MISNAP_helpFragmentFaceWorkflowSettings, helpFragmentFacetWorkflowSettings)
@@ -213,6 +217,9 @@ Add also following features in AndroidManifest.xml:
                             putExtra(MiVIPActivity.MISNAP_nfcReaderFragmentWorkflowSettings, nfcReaderFragmentWorkflowSettings)
                             putExtra(MiVIPActivity.MISNAP_voicePhraseSelectionFragmentWorkflowSettings, voicePhraseSelectionFragmentWorkflowSettings)
                             putExtra(MiVIPActivity.MISNAP_voiceProcessorFragmentWorkflowSettings, voiceProcessorFragmentWorkflowSettings)
+                            putExtra(MiVIPActivity.MISNAP_helpFragmentBarcodeWorkflowSettings, helpFragmentBarcodeWorkflowSettings)
+                            putExtra(MiVIPActivity.MISNAP_reviewFragmentBarcodeWorkflowSettings, reviewFragmenBarcodeWorkflowSettings)
+                            putExtra(MiVIPActivity.MISNAP_barcodeAnalysisFragmentWorkflowSettings, barcodeAnalysisFragmentWorkflowSettings)
                         }
                         mivipActivityResult.launch(intent)
                     }
@@ -315,13 +322,16 @@ Additional MiSnap customisation is available as proxy from main app to MiSnap SD
             putExtra(MiVIPActivity.MISNAP_nfcReaderFragmentWorkflowSettings, nfcReaderFragmentWorkflowSettings)
             putExtra(MiVIPActivity.MISNAP_voicePhraseSelectionFragmentWorkflowSettings, voicePhraseSelectionFragmentWorkflowSettings)
             putExtra(MiVIPActivity.MISNAP_voiceProcessorFragmentWorkflowSettings, voiceProcessorFragmentWorkflowSettings)
+            putExtra(MiVIPActivity.MISNAP_helpFragmentBarcodeWorkflowSettings, helpFragmentBarcodeWorkflowSettings)
+            putExtra(MiVIPActivity.MISNAP_reviewFragmentBarcodeWorkflowSettings, reviewFragmenBarcodeWorkflowSettings)
+            putExtra(MiVIPActivity.MISNAP_barcodeAnalysisFragmentWorkflowSettings, barcodeAnalysisFragmentWorkflowSettings)
         }
 ```
 
 ## SDK files
 * MiVIP-api-release.aar - includes API calls and handle results. Size - 4.2MB
-* MiVIP-core-release.aar - implementation of active liveness and core functionality. Size - 254KB
 * MiVIP-sdk-release.aar - includes journey orchestration and UI. Size - 8.6MB
+* rp-sdk-1.02-release.aar - Samsung Wallet SDK for RP. Size - 41KB
 
 ## System Requirements
 
@@ -329,7 +339,7 @@ Additional MiSnap customisation is available as proxy from main app to MiSnap SD
 
 | Technology | version |
 | :--- | :---: |
-| MiSnap | 5.10.1 |
+| MiSnap | 5.11.0 |
 | Android Gradle Plugin | 8.5.1 |
 | Gradle | 8.7 |
 | Kotlin | 1.9.24 |
